@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini CRM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>Mini CRM</h1>
+    </header>
+
+    <section class="panel" aria-labelledby="form-title">
+      <h2 id="form-title">Añadir lead</h2>
+      <form id="lead-form" class="lead-form">
+        <div class="form-field">
+          <label for="name">Nombre</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+        </div>
+
+        <div class="form-field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+
+        <div class="form-field">
+          <label for="source">Fuente</label>
+          <input id="source" name="source" type="text" placeholder="Web, referido...">
+        </div>
+
+        <div class="form-field">
+          <label for="status">Estado</label>
+          <select id="status" name="status">
+            <option value="nuevo">Nuevo</option>
+            <option value="contactado">Contactado</option>
+            <option value="perdido">Perdido</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button id="submit-button" type="submit">Guardar lead</button>
+          <button id="cancel-edit-button" class="secondary-button" type="button" hidden>Cancelar</button>
+        </div>
+      </form>
+      <p id="form-message" class="message" role="status"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="table-title">
+      <div class="leads-header">
+        <h2 id="table-title">Leads</h2>
+        <div class="leads-header-actions">
+          <p id="visible-leads-count" class="leads-count" aria-live="polite">0 leads visibles</p>
+          <a class="export-button" href="/leads/export.csv" download="leads.csv">Exportar CSV</a>
+        </div>
+      </div>
+      <div class="lead-filters" aria-label="Filtros de leads">
+        <div class="filter-field">
+          <label for="lead-search">Buscar</label>
+          <input id="lead-search" type="search" placeholder="Nombre o email" autocomplete="off">
+        </div>
+        <div class="filter-field">
+          <label for="status-filter">Estado</label>
+          <select id="status-filter">
+            <option value="todos">Todos</option>
+            <option value="nuevo">Nuevo</option>
+            <option value="contactado">Contactado</option>
+            <option value="perdido">Perdido</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Email</th>
+              <th>Fuente</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="leads-table-body">
+            <tr>
+              <td colspan="6">Cargando leads...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

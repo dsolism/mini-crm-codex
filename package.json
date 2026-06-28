@@ -1,0 +1,25 @@
+{
+  "name": "mini-crm-codex",
+  "version": "1.0.0",
+  "description": "API pequena para gestionar leads de un CRM.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "PORT=3000 node src/server.js"
+  },
+  "keywords": [
+    "crm",
+    "leads",
+    "express",
+    "api"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "sqlite3": "^6.0.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
