@@ -7,6 +7,10 @@ const cancelEditButton = document.querySelector('#cancel-edit-button');
 const leadSearch = document.querySelector('#lead-search');
 const statusFilter = document.querySelector('#status-filter');
 const visibleLeadsCount = document.querySelector('#visible-leads-count');
+const totalLeadsStat = document.querySelector('#total-leads-stat');
+const newLeadsStat = document.querySelector('#new-leads-stat');
+const contactedLeadsStat = document.querySelector('#contacted-leads-stat');
+const lostLeadsStat = document.querySelector('#lost-leads-stat');
 
 let leadsCache = [];
 let editingLeadId = null;
@@ -53,6 +57,27 @@ function getStatusKey(status) {
 
 function updateVisibleLeadsCount(count) {
   visibleLeadsCount.textContent = `${count} ${count === 1 ? 'lead visible' : 'leads visibles'}`;
+}
+
+function updateLeadStats() {
+  const stats = leadsCache.reduce((counts, lead) => {
+    const statusKey = getStatusKey(lead.status);
+
+    if (statusKey === 'nuevo' || statusKey === 'contactado' || statusKey === 'perdido') {
+      counts[statusKey] += 1;
+    }
+
+    return counts;
+  }, {
+    nuevo: 0,
+    contactado: 0,
+    perdido: 0
+  });
+
+  totalLeadsStat.textContent = leadsCache.length;
+  newLeadsStat.textContent = stats.nuevo;
+  contactedLeadsStat.textContent = stats.contactado;
+  lostLeadsStat.textContent = stats.perdido;
 }
 
 function getFilteredLeads() {
@@ -154,8 +179,11 @@ async function loadLeads() {
 
     const result = await response.json();
     leadsCache = result.data || [];
+    updateLeadStats();
     applyFilters();
   } catch (error) {
+    leadsCache = [];
+    updateLeadStats();
     updateVisibleLeadsCount(0);
     tableBody.innerHTML = '<tr><td colspan="6">Error al cargar los leads.</td></tr>';
   }
